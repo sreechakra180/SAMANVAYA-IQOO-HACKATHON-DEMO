@@ -42,18 +42,19 @@ class AndroidTTSEngine(private val context: Context) : TextToSpeechEngine {
                 val hindiResult = tts?.isLanguageAvailable(hindiLocale)
                 Log.d(TAG, "Hindi TTS available: $hindiResult")
 
+                // Set up progress listener AFTER tts is confirmed initialized
+                tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                    override fun onStart(utteranceId: String?)  { isSpeaking = true }
+                    override fun onDone(utteranceId: String?)   { isSpeaking = false }
+                    override fun onError(utteranceId: String?)  { isSpeaking = false }
+                })
+
                 onReady(true)
             } else {
                 Log.e(TAG, "TTS initialization failed with status: $status")
                 onReady(false)
             }
         }
-
-        tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?)  { isSpeaking = true }
-            override fun onDone(utteranceId: String?)   { isSpeaking = false }
-            override fun onError(utteranceId: String?)  { isSpeaking = false }
-        })
     }
 
     override fun speak(text: String, language: SupportedLanguage) {

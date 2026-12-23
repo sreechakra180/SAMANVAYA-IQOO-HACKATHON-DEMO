@@ -19,7 +19,7 @@ private const val TAG = "StubVisionEngine"
  */
 class StubVisionEngine(private val context: Context) : VisionEngine {
 
-    override val modelName: String = "MiniCPM-V-4.6 (Local Quantized)"
+    override val modelName: String = "StubVisionEngine"
     override var isReady: Boolean = false
 
     override suspend fun initialize(): Boolean = withContext(Dispatchers.IO) {
@@ -54,7 +54,7 @@ class StubVisionEngine(private val context: Context) : VisionEngine {
                         "High Voltage Warning Sign",
                         "High voltage electrical hazard sign. Danger of electric shock. Keep at least 2 metres distance.",
                         0.98f,
-                        "CRITICAL"
+                        "HIGH"
                     )
                 }
                 lower.contains("chair") || lower.contains("obstacle") || lower.contains("table") ||
@@ -63,7 +63,7 @@ class StubVisionEngine(private val context: Context) : VisionEngine {
                         "Office Chair Obstacle",
                         "Office chair directly ahead at 1.2 metres. At seated height. Move around it to the left.",
                         0.91f,
-                        "MEDIUM_HIGH"
+                        "HIGH"
                     )
                 }
                 else -> {

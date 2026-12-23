@@ -36,3 +36,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.bak
+.env
+node_modules/
+*.db
+*.tmp

@@ -1,4 +1,19 @@
 # SAMANVAYA
+
+<!-- demo:start -->
+[![Watch the demo of SAMANVAYA: Offline Accessibility Copilot](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/thumb.jpg)](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/)
+
+**[Watch the video](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/)** (3:10, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+
+**Status:** Demo mode - search is real, camera recognition is simulated
+
+**Known limits**
+
+- The Android vision engine is a stub (StubVisionEngine): recognition is simulated
+- Latency and confidence on the dashboard are simulated values
+- Not medical advice and not reviewed by a clinician
+<!-- demo:end -->
+
 ### Offline Multimodal Accessibility Copilot
 #### iQOO Hackathon 2026 — Hyderabad | Team Sukshma | Track: HealthTech
 

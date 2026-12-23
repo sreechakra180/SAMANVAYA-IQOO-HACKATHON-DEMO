@@ -19,7 +19,10 @@ import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SessionMemoryScreen(onBack: () -> Unit) {
+fun SessionMemoryScreen(
+    onBack: () -> Unit,
+    onClear: () -> Unit = {}
+) {
     // Milestone 1: static demo events.
     // From Milestone 8+: populated from SessionMemoryRepository.getSessionFlow()
     val demoEvents = listOf(
@@ -40,7 +43,7 @@ fun SessionMemoryScreen(onBack: () -> Unit) {
                 },
                 actions = {
                     // Clear session
-                    IconButton(onClick = { /* clearSession */ }) {
+                    IconButton(onClick = onClear) {
                         Icon(Icons.Default.DeleteSweep, "Clear", tint = SamanvayaColors.AccentCritical)
                     }
                 },

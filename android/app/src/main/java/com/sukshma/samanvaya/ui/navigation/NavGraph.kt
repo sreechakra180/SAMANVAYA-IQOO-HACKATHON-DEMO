@@ -1,6 +1,7 @@
 package com.sukshma.samanvaya.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -11,6 +12,7 @@ import com.sukshma.samanvaya.ui.screens.LiveAssistScreen
 import com.sukshma.samanvaya.ui.screens.ResultScreen
 import com.sukshma.samanvaya.ui.screens.SessionMemoryScreen
 import com.sukshma.samanvaya.ui.screens.DiagnosticsScreen
+import kotlinx.coroutines.launch
 
 sealed class Screen(val route: String) {
     object Home          : Screen("home")
@@ -27,6 +29,8 @@ fun SamanvayaNavGraph(
     engine: SamanvayaEngine,
     navController: NavHostController = rememberNavController()
 ) {
+    val scope = rememberCoroutineScope()
+
     NavHost(
         navController = navController,
         startDestination = Screen.Home.route
@@ -56,7 +60,12 @@ fun SamanvayaNavGraph(
         }
         composable(Screen.SessionMemory.route) {
             SessionMemoryScreen(
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack() },
+                onClear = {
+                    scope.launch {
+                        engine.memory.clearCurrentSession()
+                    }
+                }
             )
         }
         composable(Screen.Diagnostics.route) {
