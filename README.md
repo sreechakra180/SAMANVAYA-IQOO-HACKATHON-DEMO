@@ -3,7 +3,7 @@
 <!-- demo:start -->
 [![Watch the demo of SAMANVAYA: Offline Accessibility Copilot](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/thumb.jpg)](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/)** (3:10, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/)** (3:30, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/samanvaya-iqoo-hackathon-demo/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Demo mode - search is real, camera recognition is simulated
 
